@@ -1,6 +1,8 @@
-# Gitea Actions — build the docs on every branch and PR, deploy on release tags.
-# The Docusaurus build is the sanity check (onBrokenLinks: 'throw' fails the
-# build on dead internal links). Deployment runs ONLY when a v* tag (e.g.
+# Gitea Actions — build and deploy the docs on release tags.
+# This is a mirror: branches and pull requests are checked on GitHub
+# (.github/workflows/check.yml), so nothing is built twice.
+# The Docusaurus build fails on dead internal links (onBrokenLinks: 'throw').
+# Deployment runs ONLY when a v* tag (e.g.
 # v0.1.0, always tagged on main) is pushed. The deploy job is imported from
 # johnny/build and receives the built site as an artifact - it never sees
 # this repo's source.
@@ -15,15 +17,13 @@ name: Check and deploy
 
 on:
   push:
-    branches: ['**']
     tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
-# Cancel superseded branch/PR builds; never cancel a tag deploy
+# Never cancel a deploy halfway
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  cancel-in-progress: false
 
 # Principle of least privilege
 permissions:
