@@ -30,8 +30,8 @@ pipelines use it:
 - **GitHub** (`.github/workflows/check.yml`) runs `npm run check` on pushes to
   `main`, pull requests and weekly: lint, build, dependency and secret audit,
   fleetlint.
-- **Gitea** (`.gitea/workflows/deploy.yml`) builds on every push and, for a
-  `v*` tag only, hands the `build/` artifact to the shared `johnny/build`
+- **Gitea** (`.gitea/workflows/deploy.yml`) runs for `v*` tags only: it
+  builds the site and hands the `build/` artifact to the shared `johnny/build`
   deploy workflow, which rsyncs it to the static web host. The deploy job
   never sees the repository source.
 
