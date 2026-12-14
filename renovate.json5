@@ -12,7 +12,6 @@
   ],
   // Everything merges by itself once every check is green, majors included.
   automerge: true,
-  platformAutomerge: false,
   minimumReleaseAgeBehaviour: 'timestamp-optional',
 
   // Hook revisions in .pre-commit-config.yaml
